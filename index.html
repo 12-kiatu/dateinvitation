@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Date Invitation ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    emailjs.init({
+        publicKey: "VkM_xGiMjz1nZ3WZo"
+    });
+
+});
+</script>
+
+<style>
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:#ffe4ec;
+    font-family:'Poppins',sans-serif;
+}
+
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.container{
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    margin-top:0;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+button:hover{
+    transform:scale(1.05);
+}
+.yes-btn{
+    background:#ff5d8f;
+    color:white;
+}
+
+.no-btn{
+    background:#ddd;
+}
+
+input,
+textarea{
+    width:100%;
+    box-sizing:border-box;
+    margin-top:10px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.details{
+    background:linear-gradient(
+        135deg,
+        #fff5f7,
+        #ffe8f0
+    );
+
+    padding:20px;
+    border-radius:15px;
+    margin:20px 0;
+
+    box-shadow:
+        0 8px 20px rgba(255,93,143,0.15);
+}
+
+.small-note{
+    font-size:14px;
+    color:#777;
+    font-style:italic;
+    margin-top:15px;
+}  
+.footer{
+    margin-top:25px;
+    padding-top:15px;
+    border-top:1px solid #f0f0f0;
+
+    text-align:center;
+
+    font-size:12px;
+    color:#999;
+    font-style:italic;
+}
+.container{
+ transition:0.3s ease;
+}
+
+.container:hover{
+    transform:translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+<main>
+<div class="container">
+
+    <div id="date-screen">
+
+        <h1>Hey 😊</h1>
+
+        <p>
+            I've been thinking...
+        </p>
+
+        <p>
+            I had a really good time the last time we hung out.
+        </p>
+
+        <p>
+            And I'd really like to see you again ❤️
+        </p>
+
+        <div class="details">
+            <p><strong>Date 2.0 ☕</strong></p>
+
+            <p>
+                Following the success of our previous date...
+            </p>
+
+            <p>📅 Sunday</p>
+
+            <p>🕐 12:30 PM</p>
+
+            <p>📍 Meet at Quickmart, Kahawa West</p>
+        </div>
+
+        <p class="small-note">
+            No pressure... but this website spent several minutes preparing for this moment.
+        </p>
+
+        <p id="message"></p>
+
+        <p style="font-size:14px;color:#666;">
+            I figured asking through a website was slightly more creative than sending a text 😌
+        </p>
+
+        <button class="yes-btn" onclick="sayYes()">
+            Yes 😊
+        </button>
+
+        <button class="no-btn" onclick="sayNo()">
+            No 🙃
+        </button>
+
+        <footer class="footer">
+            Built with questionable coding skills and good intentions ❤️
+        </footer>
+
+    </div>
+
+    <!-- YES SCREEN -->
+
+    <div id="success-screen" style="display:none;">
+
+    <h1>🎉 Excellent Choice 🎉</h1>
+
+<p>
+    I had a feeling you'd say yes 😌
+</p>
+
+<p>
+    Looking forward to seeing you again ❤️
+</p>
+
+<p>
+    See you on Sunday 😊
+</p>
+
+    </div>
+
+    <!-- ALTERNATIVE DATE SCREEN -->
+
+    <div id="alternative-screen" style="display:none;">
+
+        <h1>Okay 😊</h1>
+
+        <p>
+            Maybe another day works better.
+        </p>
+
+        <p>
+            When would you like the date to be?
+        </p>
+
+        <input
+            type="date"
+            id="altDate"
+        >
+
+        <input
+            type="time"
+            id="altTime"
+        >
+
+        <textarea
+            id="altMessage"
+            rows="4"
+            placeholder="Optional message..."
+        ></textarea>
+
+        <button onclick="sendSuggestion()">
+            Confirm Alternative Date ❤️
+        </button>
+
+    </div>
+
+    <!-- FINAL SCREEN -->
+
+    <div id="final-screen" style="display:none;">
+
+       <h1>❤️ Sounds Good</h1>
+
+<p>
+    Thanks for suggesting another day.
+</p>
+
+<p>
+    I'll check my schedule and get back to you soon 😊
+</p>
+    </div>
+
+</div>
+
+<script>
+
+let noCount = 0;
+
+const messages = [
+    "Hmm... that seemed accidental 😌",
+    "You clicked the wrong one, right? 😂",
+    "I'm beginning to suspect you're doing this on purpose 🤔",
+    "My confidence is taking minor damage 😭",
+    "Okay okay 😂 Maybe another day works better?"
+];
+
+function sayNo() {
+
+    noCount++;
+
+    if(noCount <= 5){
+        document.getElementById("message").innerText =
+            messages[noCount - 1];
+    }
+
+    if(noCount >= 5){
+
+        document.getElementById("date-screen").style.display = "none";
+
+        document.getElementById("alternative-screen").style.display = "block";
+    }
+}
+
+function sayYes() {
+
+    emailjs.send(
+        "service_pg0fib4",
+        "template_uwiovr4",
+        {
+            response: "YES ❤️",
+            timestamp: new Date().toLocaleString()
+        }
+    )
+    .then(() => {
+        console.log("Yes notification sent");
+    })
+    .catch((error) => {
+        console.error(error);
+    });
+
+    document.getElementById("date-screen").style.display = "none";
+
+    document.getElementById("success-screen").style.display = "block";
+}
+
+function sendSuggestion() {
+
+    const date =
+        document.getElementById("altDate").value;
+
+    const time =
+        document.getElementById("altTime").value;
+
+    const message =
+        document.getElementById("altMessage").value;
+
+    emailjs.send(
+        "service_pg0fib4",
+        "template_af42cvn",
+        {
+            date: date,
+            time: time,
+            message: message
+        }
+    )
+    .then(() => {
+        console.log("Alternative date sent");
+    })
+    .catch((error) => {
+        console.error(error);
+    });
+
+    document.getElementById("alternative-screen").style.display = "none";
+
+    document.getElementById("final-screen").style.display = "block";
+}
+
+</script>
+</main>
+
+</body>
+</html>
