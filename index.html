@@ -118,6 +118,9 @@ textarea{
 .container:hover{
     transform:translateY(-3px);
 }
+input.error{
+    border:2px solid #ff5d8f;
+}
 </style>
 </head>
 
@@ -313,6 +316,25 @@ function sendSuggestion() {
 
     const message =
         document.getElementById("altMessage").value;
+    //validation
+    if (!date || !time) {
+    alert("❤️ Don't forget to choose a date and time.");
+    return;}
+    if (!date || !time) {
+
+    if (!date) {
+        document.getElementById("altDate").classList.add("error");
+    }
+
+    if (!time) {
+        document.getElementById("altTime").classList.add("error");
+    }
+
+    alert("😊 Please pick a date and time so I know when to clear my schedule.");
+    return;
+}
+document.getElementById("altDate").classList.remove("error");
+document.getElementById("altTime").classList.remove("error");    
 
     emailjs.send(
         "service_pg0fib4",
